@@ -1,0 +1,24 @@
+/* Hallmark tokens · Norma · Cobalt (modern-minimal) */
+:root {
+  --color-paper: oklch(0.995 0.002 250);
+  --color-ink: oklch(0.18 0.02 255);
+  --color-accent: oklch(0.42 0.14 255);
+  --color-muted: oklch(0.5 0.02 255);
+  --color-rule: oklch(0.9 0.01 250);
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  --radius: 0.625rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur-med: 200ms;
+}

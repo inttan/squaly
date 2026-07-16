@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Isonorm">
+  <rect width="64" height="64" rx="14" fill="#C45D3A"/>
+  <path
+    d="M32 12.5L48.5 22v20L32 51.5 15.5 42V22L32 12.5z"
+    stroke="#FFF8F4"
+    stroke-width="3.5"
+    stroke-linejoin="round"
+    fill="none"
+  />
+  <path
+    d="M32 24.5L40.5 29.4v9.8L32 44.1l-8.5-4.9v-9.8L32 24.5z"
+    fill="#FFF8F4"
+  />
+</svg>

@@ -1,0 +1,27 @@
+[
+  {
+    "date": "2026-07-16",
+    "macrostructure": "Marquee Hero",
+    "theme": "clean mono",
+    "enrichment": "product mock",
+    "nav": "N9",
+    "footer": "Ft2",
+    "brief": "Norma landing slim — closekits DNA, less copy"
+  },
+  {
+    "date": "2026-07-16",
+    "macrostructure": "Index Ledger",
+    "theme": "Cobalt",
+    "enrichment": "none",
+    "nav": "N5",
+    "footer": "Ft2",
+    "brief": "Norma landing redesign — kill AI slop, add auth pages"
+  },
+  {
+    "date": "2026-07-16",
+    "macrostructure": "Workbench",
+    "theme": "Cobalt",
+    "enrichment": "none",
+    "brief": "Norma · ISO 9126 website/app review platform (Next.js SaaS)"
+  }
+]
