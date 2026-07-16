@@ -12,7 +12,7 @@ export default function SignupPage() {
   return (
     <AuthShell
       title="Mulai gratis dengan Isonorm"
-      subtitle="Buat akun. Tanpa kartu kredit. Upgrade kapan saja."
+      subtitle="Buat akun. Tanpa kartu kredit."
     >
       <Suspense fallback={null}>
         <AuthForm mode="signup" />

@@ -62,21 +62,31 @@ export function AuthForm({ mode }: AuthFormProps) {
       }
 
       if (mode === "signup") {
+        // Verify email is real (MX/SMTP) — no confirmation link required
+        const checkRes = await fetch("/api/auth/validate-email", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email.trim() }),
+        });
+        const check = (await checkRes.json()) as {
+          ok: boolean;
+          message?: string;
+        };
+        if (!check.ok) {
+          throw new Error(
+            check.message || "Harus memakai email yang valid."
+          );
+        }
+
         const { error } = await supabase.auth.signUp({
-          email,
+          email: email.trim(),
           password,
           options: {
             data: { full_name: name.trim() || undefined },
-            emailRedirectTo:
-              typeof window !== "undefined"
-                ? `${window.location.origin}/dashboard`
-                : undefined,
           },
         });
         if (error) throw error;
-        toast.success("Akun dibuat", {
-          description: "Cek email jika konfirmasi diaktifkan.",
-        });
+        toast.success("Akun dibuat");
         router.push(nextPath.startsWith("/") ? nextPath : "/dashboard");
         router.refresh();
         return;

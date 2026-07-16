@@ -35,4 +35,5 @@ npm run dev
 ## Catatan
 
 - Auth Supabase **wajib** untuk dashboard & review (tidak ada guest mode).
+- Saat **daftar**, email diverifikasi server-side (format, domain MX, disposable, dan mailbox SMTP bila memungkinkan) — **tanpa** wajib konfirmasi lewat link email.
 - AI key hanya dipakai di server; model tidak ditampilkan di UI.
