@@ -43,7 +43,7 @@ export function NewReviewForm() {
     if (submittingRef.current || locked) return;
 
     if (!title.trim()) {
-      toast.error("Judul review wajib diisi");
+      toast.error("Nama sasaran wajib diisi");
       return;
     }
 
@@ -85,7 +85,7 @@ export function NewReviewForm() {
 
         setDone(true);
         setAiPhase("Selesai · mengalihkan…");
-        toast.success("AI review selesai");
+        toast.success("Asesmen AI selesai");
         router.push(`/reviews/${review.id}`);
         // Keep locked until navigation — do not unlock in finally
         return;
@@ -103,7 +103,7 @@ export function NewReviewForm() {
 
       setDone(true);
       setAiPhase("Selesai · mengalihkan…");
-      toast.success("Review manual disimpan");
+      toast.success("Asesmen manual disimpan");
       router.push(`/reviews/${review.id}`);
     } catch (err) {
       submittingRef.current = false;
@@ -116,9 +116,12 @@ export function NewReviewForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
-      <Card className="shadow-none">
+      <Card className="rounded-xl">
         <CardHeader className="pb-4">
-          <CardTitle className="text-lg font-semibold">Target</CardTitle>
+          <p className="mb-1 text-[11px] font-bold tracking-[0.12em] text-brand uppercase">
+            Langkah 1
+          </p>
+          <CardTitle className="text-lg font-bold">Sasaran</CardTitle>
         </CardHeader>
         <CardContent className="grid min-w-0 gap-5 sm:grid-cols-2">
           <div className="min-w-0 space-y-2 sm:col-span-2">
@@ -162,7 +165,7 @@ export function NewReviewForm() {
                   key={value}
                   type="button"
                   variant={targetType === value ? "default" : "outline"}
-                  className="h-10 rounded-full px-4"
+                  className="h-10 rounded-xl px-4"
                   disabled={locked}
                   onClick={() => setTargetType(value)}
                 >
@@ -199,17 +202,17 @@ export function NewReviewForm() {
         <TabsList className="grid w-full max-w-md grid-cols-2">
           <TabsTrigger value="ai" className="gap-1.5" disabled={locked}>
             <Bot className="size-3.5" />
-            Review AI
+            Asesmen AI
           </TabsTrigger>
           <TabsTrigger value="manual" className="gap-1.5" disabled={locked}>
             <PenLine className="size-3.5" />
-            Review manual
+            Asesmen manual
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="ai" className="mt-6">
-          <p className="rounded-xl border border-border bg-muted/30 px-4 py-3 text-sm text-muted-foreground">
-            AI akan mengisi skor ISO 9126 dan ringkasan untuk Anda.
+          <p className="rounded-xl border border-brand/20 bg-brand/5 px-4 py-3 text-sm text-muted-foreground">
+            AI mengisi skor ISO 9126, alasan, dan ringkasan untuk Anda.
           </p>
         </TabsContent>
 
@@ -222,15 +225,15 @@ export function NewReviewForm() {
         </TabsContent>
       </Tabs>
 
-      <div className="sticky bottom-4 z-10 space-y-2 rounded-2xl border border-border bg-background/95 p-3 shadow-lg backdrop-blur">
-        <p className="px-1 text-center text-xs text-muted-foreground">
-          {aiPhase ?? (mode === "ai" ? "Review AI" : "Review manual")}
+      <div className="sticky bottom-4 z-10 space-y-2 rounded-xl border border-border/70 bg-card/90 p-3 shadow-[0_16px_48px_-16px_oklch(0.3_0.04_170_/_0.3)] backdrop-blur-xl">
+        <p className="px-1 text-center text-xs font-medium text-muted-foreground">
+          {aiPhase ?? (mode === "ai" ? "Asesmen AI" : "Asesmen manual")}
         </p>
         <Button
           type="submit"
           disabled={locked}
           size="lg"
-          className="h-12 w-full rounded-full text-[15px] font-semibold"
+          className="h-12 w-full rounded-lg text-[15px]"
           aria-busy={locked}
         >
           {locked ? (
@@ -241,7 +244,7 @@ export function NewReviewForm() {
           ) : mode === "ai" ? (
             "Jalankan AI"
           ) : (
-            "Simpan"
+            "Simpan lembar"
           )}
         </Button>
       </div>

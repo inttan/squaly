@@ -23,26 +23,32 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
   }
 
   return (
-    <div className="divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">
+    <div className="overflow-hidden rounded-2xl border border-border/70 bg-card/90 shadow-sm backdrop-blur-sm">
       {items.map((item, index) => {
         const open = openIndex === index;
         return (
-          <div key={item.q} className="px-5">
+          <div
+            key={item.q}
+            className={cn(
+              "border-b border-border/60 last:border-b-0",
+              open && "bg-brand/[0.03]"
+            )}
+          >
             <button
               type="button"
               id={`faq-trigger-${index}`}
               aria-expanded={open}
               aria-controls={`faq-panel-${index}`}
               onClick={() => toggle(index)}
-              className="flex w-full items-center justify-between gap-4 py-4 text-left"
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
             >
               <span className="text-sm font-bold tracking-tight text-foreground">
                 {item.q}
               </span>
               <span
                 className={cn(
-                  "flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-muted/40 text-muted-foreground transition-colors duration-300",
-                  open && "border-brand/25 bg-brand/10 text-brand"
+                  "flex size-8 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-muted/40 text-muted-foreground transition-all duration-300",
+                  open && "border-brand/30 bg-brand/10 text-brand rotate-0"
                 )}
               >
                 <ChevronDown
@@ -84,7 +90,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                   }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-4 pr-10 text-sm leading-relaxed text-muted-foreground">
+                  <p className="px-5 pb-4 pr-14 text-sm leading-relaxed text-muted-foreground">
                     {item.a}
                   </p>
                 </motion.div>

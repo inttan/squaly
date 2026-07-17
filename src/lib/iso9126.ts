@@ -198,8 +198,15 @@ export type CharacteristicScores = Record<
   string,
   {
     score: ScoreValue;
+    /** Penjelasan penilaian (mengapa skor seperti ini) */
     notes?: string;
+    /** Ringkas: apa yang diamati / bukti */
+    evidence?: string;
+    /** Dampak bila skor rendah / nilai bila tinggi */
+    impact?: string;
     subScores?: Record<string, ScoreValue>;
+    /** Catatan singkat per sub-karakteristik */
+    subNotes?: Record<string, string>;
   }
 >;
 
@@ -238,6 +245,43 @@ export function scoreLabel(score: number): string {
   return "Critical";
 }
 
+export function scoreLabelId(score: number): string {
+  if (score >= 4.5) return "Sangat baik";
+  if (score >= 3.5) return "Baik";
+  if (score >= 2.5) return "Cukup";
+  if (score >= 1.5) return "Kurang";
+  return "Kritis";
+}
+
 export function scoreToPercent(score: number): number {
   return Math.round((score / 5) * 100);
+}
+
+/** Penjelasan generik skala skor (untuk UI & fallback manual). */
+export function scoreMeaning(score: number): string {
+  const s = Math.round(score);
+  switch (s) {
+    case 5:
+      return "Memenuhi atau melampaui ekspektasi kualitas; praktik terbaik terlihat jelas.";
+    case 4:
+      return "Baik secara keseluruhan; ada ruang perbaikan kecil yang tidak mengganggu.";
+    case 3:
+      return "Cukup / dapat diterima, tetapi ada celah yang perlu ditindaklanjuti.";
+    case 2:
+      return "Di bawah standar; risiko kualitas nyata bagi pengguna atau tim.";
+    case 1:
+      return "Kritis; butuh perhatian segera sebelum rilis atau skala lebih luas.";
+    default:
+      return "Skor belum dinilai.";
+  }
+}
+
+export function scoreTone(
+  score: number
+): "excellent" | "good" | "fair" | "poor" | "critical" {
+  if (score >= 4.5) return "excellent";
+  if (score >= 3.5) return "good";
+  if (score >= 2.5) return "fair";
+  if (score >= 1.5) return "poor";
+  return "critical";
 }

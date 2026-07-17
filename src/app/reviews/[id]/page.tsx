@@ -39,25 +39,25 @@ export default function ReviewDetailPage({
     <>
       <SiteHeader />
       <main className="flex-1">
-        <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-12">
+        <div className="app-shell max-w-5xl py-8 sm:py-10 lg:py-12">
           {loading ? (
             <div className="flex items-center justify-center gap-2 py-24 text-sm text-muted-foreground">
               <Loader2 className="size-4 animate-spin" />
-              Memuat review…
+              Memuat lembar mutu…
             </div>
           ) : missing || !review ? (
             <div className="py-24 text-center">
-              <h1 className="font-heading text-xl font-semibold">
-                Review tidak ditemukan
+              <h1 className="font-heading text-xl font-extrabold">
+                Asesmen tidak ditemukan
               </h1>
               <p className="mt-2 text-sm text-muted-foreground">
                 Mungkin sudah dihapus atau ID-nya salah.
               </p>
               <Link
                 href="/dashboard"
-                className={`${buttonVariants()} mt-6`}
+                className={`${buttonVariants()} mt-6 rounded-lg`}
               >
-                Kembali ke dashboard
+                Kembali ke panel skor
               </Link>
             </div>
           ) : (

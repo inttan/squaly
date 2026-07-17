@@ -19,29 +19,29 @@ const STEPS = [
   {
     id: "target",
     n: "01",
-    title: "Definisikan target",
-    body: "Nama, URL, tipe, dan konteks — sama seperti form review di app.",
+    title: "Tentukan sasaran",
+    body: "Nama, URL, tipe, dan konteks — sama seperti form asesmen di app.",
     icon: Target,
   },
   {
     id: "mode",
     n: "02",
-    title: "Pilih mode penilaian",
+    title: "Pilih metode",
     body: "Manual untuk kontrol penuh, atau AI untuk draf ISO otomatis.",
     icon: ClipboardList,
   },
   {
     id: "score",
     n: "03",
-    title: "Isi skor ISO 9126",
-    body: "Enam karakteristik · sub-skor 1–5 · main score terhitung otomatis.",
+    title: "Isi skala ISO 9126",
+    body: "Enam karakteristik · sub-skor 1–5 · skor utama terhitung otomatis.",
     icon: PenLine,
   },
   {
     id: "report",
     n: "04",
-    title: "Scorecard & dashboard",
-    body: "Laporan tersimpan di workspace — siap dibahas dengan tim.",
+    title: "Lembar mutu & panel",
+    body: "Hasil tersimpan di meja kerja — siap dibahas dengan tim.",
     icon: LayoutDashboard,
   },
 ] as const;
@@ -96,15 +96,21 @@ export function WorkflowShowcase() {
   return (
     <section
       id="how"
-      className="border-t border-border bg-muted/25"
+      className="relative border-t border-border/60 bg-muted/25"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-sm font-semibold text-brand">Workflow</p>
-          <h2 className="font-heading text-2xl font-bold tracking-[-0.03em] sm:text-3xl">
-            Dari target sampai scorecard
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 mesh-bg opacity-40"
+      />
+      <div className="app-shell relative py-16 sm:py-20 lg:py-24">
+        <div className="max-w-2xl">
+          <p className="mb-3 text-xs font-bold tracking-[0.14em] text-brand uppercase">
+            Alur kerja
+          </p>
+          <h2 className="font-heading text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl lg:text-[2.15rem]">
+            Dari sasaran sampai lembar mutu
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
             Empat langkah terstruktur — tanpa tebak-tebakan.
@@ -112,11 +118,11 @@ export function WorkflowShowcase() {
         </div>
 
         {/* Progress track */}
-        <div className="mx-auto mt-10 max-w-3xl">
-          <div className="h-1 overflow-hidden rounded-full bg-border">
+        <div className="mt-8 max-w-3xl sm:mt-10">
+          <div className="h-1.5 overflow-hidden rounded-full bg-border/80">
             <div
               ref={progressRef}
-              className="h-full origin-left rounded-full bg-brand"
+              className="h-full origin-left rounded-full bg-gradient-to-r from-brand to-rose-200"
               style={{ transform: "scaleX(0.25)" }}
             />
           </div>
@@ -135,17 +141,17 @@ export function WorkflowShowcase() {
                     type="button"
                     onClick={() => setActive(i)}
                     className={cn(
-                      "group flex w-full items-start gap-3 rounded-2xl border px-4 py-4 text-left transition-all",
+                      "group flex w-full items-start gap-3 rounded-xl border px-4 py-4 text-left transition-all",
                       isActive
-                        ? "border-brand/30 bg-background shadow-sm ring-1 ring-brand/15"
-                        : "border-transparent bg-transparent hover:bg-background/70"
+                        ? "border-brand/30 bg-card/95 shadow-[0_12px_32px_-16px_var(--glow-brand)] ring-1 ring-brand/15 backdrop-blur-sm"
+                        : "border-transparent bg-transparent hover:bg-card/60"
                     )}
                   >
                     <span
                       className={cn(
-                        "mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold transition-colors",
+                        "mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg text-sm font-bold transition-colors",
                         isActive
-                          ? "bg-brand text-brand-foreground"
+                          ? "bg-brand text-brand-foreground shadow-md shadow-brand/25"
                           : isDone
                             ? "bg-brand/15 text-brand"
                             : "bg-muted text-muted-foreground"
@@ -191,18 +197,19 @@ export function WorkflowShowcase() {
           <div className="lg:col-span-7">
             <div
               ref={panelRef}
-              className="overflow-hidden rounded-[1.5rem] border border-border bg-card shadow-[0_24px_64px_-28px_oklch(0.35_0.04_40_/_0.28)]"
+              className="panel-card overflow-hidden"
             >
-              <div className="flex items-center justify-between border-b border-border bg-muted/40 px-4 py-3">
-                <div className="flex items-center gap-2">
-                  <span className="font-heading text-sm font-bold">Isonorm</span>
+              <div className="flex items-center justify-between border-b border-border/70 bg-gradient-to-r from-muted/50 to-brand/5 px-4 py-3">
+                <div className="flex min-w-0 items-center gap-2">
+                  <span className="size-2 shrink-0 rounded-full bg-brand" />
+                  <span className="font-heading text-sm font-bold">Squaly</span>
                   <span className="text-border">·</span>
-                  <span className="text-xs font-medium text-muted-foreground">
+                  <span className="truncate text-xs font-medium text-muted-foreground">
                     {STEPS[active].title}
                   </span>
                 </div>
-                <span className="rounded-full bg-background px-2.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground ring-1 ring-border">
-                  preview
+                <span className="shrink-0 rounded-md bg-brand/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-brand uppercase">
+                  pratinjau
                 </span>
               </div>
 
@@ -258,15 +265,15 @@ function PanelTarget() {
   return (
     <div className="space-y-4">
       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        Review baru · Target
+        Asesmen baru · Sasaran
       </p>
       <Field label="Nama" value="Portal layanan internal" />
       <Field label="URL" value="https://portal.acme.internal" mono />
-      <div className="flex gap-2">
-        <span className="rounded-full bg-foreground px-3.5 py-1.5 text-xs font-semibold text-background">
+      <div className="flex flex-wrap gap-2">
+        <span className="rounded-lg bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground shadow-sm shadow-brand/20">
           Website
         </span>
-        <span className="rounded-full border border-border px-3.5 py-1.5 text-xs font-semibold text-muted-foreground">
+        <span className="rounded-lg border border-border px-3.5 py-1.5 text-xs font-semibold text-muted-foreground">
           Aplikasi
         </span>
       </div>
@@ -282,29 +289,29 @@ function PanelMode() {
   return (
     <div className="space-y-4">
       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-        Mode penilaian
+        Metode penilaian
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-muted/30 p-4">
+        <div className="rounded-xl border border-border bg-muted/30 p-4">
           <PenLine className="mb-3 size-5 text-muted-foreground" />
           <p className="font-heading text-sm font-bold">Manual</p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Geser sub-skor ISO. Main score otomatis.
+            Geser sub-skor ISO. Skor utama otomatis.
           </p>
         </div>
-        <div className="rounded-2xl border border-brand/40 bg-brand/5 p-4 ring-1 ring-brand/20">
+        <div className="rounded-xl border border-brand/40 bg-gradient-to-br from-brand/10 to-rose-200/15 p-4 ring-1 ring-brand/20">
           <Bot className="mb-3 size-5 text-brand" />
           <p className="font-heading text-sm font-bold">AI</p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            Draf skor + ringkasan + rekomendasi.
+            Draf skor + ringkasan + saran aksi.
           </p>
-          <span className="mt-3 inline-block rounded-full bg-brand px-2.5 py-0.5 text-[10px] font-semibold text-brand-foreground">
+          <span className="mt-3 inline-block rounded-md bg-brand px-2.5 py-0.5 text-[10px] font-semibold text-brand-foreground">
             Dipilih
           </span>
         </div>
       </div>
-      <div className="rounded-xl border border-dashed border-border bg-muted/20 px-4 py-3 text-xs text-muted-foreground">
-        Output AI terstruktur ISO 9126 — siap ditinjau di scorecard.
+      <div className="rounded-lg border border-dashed border-border bg-muted/20 px-4 py-3 text-xs text-muted-foreground">
+        Output AI terstruktur ISO 9126 — siap ditinjau di lembar mutu.
       </div>
     </div>
   );
@@ -336,7 +343,7 @@ function PanelScore() {
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-muted">
             <motion.div
-              className="h-full rounded-full bg-brand"
+              className="h-full rounded-full bg-gradient-to-r from-brand to-rose-200"
               initial={{ width: 0 }}
               animate={{ width: `${(s.v / 5) * 100}%` }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -345,7 +352,7 @@ function PanelScore() {
         </div>
       ))}
       <p className="text-[11px] text-muted-foreground">
-        Main score terkunci · dihitung dari rata-rata sub
+        Skor utama terkunci · dihitung dari rata-rata sub
       </p>
     </div>
   );
@@ -364,7 +371,7 @@ function PanelReport() {
         </div>
         <div className="text-right">
           <motion.p
-            className="font-heading text-3xl font-bold tabular-nums text-brand"
+            className="font-heading text-3xl font-extrabold tabular-nums text-gradient"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
           >
@@ -399,10 +406,10 @@ function PanelReport() {
         })}
       </div>
       <div className="grid grid-cols-3 gap-2 border-t border-border pt-3">
-        {["Kekuatan", "Kelemahan", "Rekomendasi"].map((l) => (
+        {["Kekuatan", "Celah", "Saran"].map((l) => (
           <div
             key={l}
-            className="rounded-xl bg-muted/50 px-2 py-2 text-center text-[10px] font-semibold text-muted-foreground"
+            className="rounded-lg bg-muted/50 px-2 py-2 text-center text-[10px] font-semibold text-muted-foreground"
           >
             {l}
           </div>

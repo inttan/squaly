@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   Navbar,
   NavBody,
@@ -15,15 +15,12 @@ import {
 import { AppMobileNav } from "@/components/layout/app-mobile-nav";
 import { LandingMobileNav } from "@/components/layout/landing-mobile-nav";
 import { cn } from "@/lib/utils";
-import { useUser } from "@/hooks/use-user";
-import { createClient } from "@/lib/supabase/client";
-import { toast } from "sonner";
 
 const landingLinks = [
-  { name: "Cara kerja", link: "/#how" },
-  { name: "Produk", link: "/#product" },
-  { name: "ISO 9126", link: "/#iso" },
-  { name: "FAQ", link: "/#faq" },
+  { name: "Alur", link: "/#how" },
+  { name: "Kapabilitas", link: "/#product" },
+  { name: "Model ISO", link: "/#iso" },
+  { name: "Tanya", link: "/#faq" },
 ];
 
 interface SiteHeaderProps {
@@ -32,21 +29,8 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ variant = "default" }: SiteHeaderProps) {
   const pathname = usePathname();
-  const router = useRouter();
-  const { user, loading, isAuthenticated } = useUser();
   const isLanding = variant === "landing" && pathname === "/";
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  async function handleLogout() {
-    const supabase = createClient();
-    if (supabase) {
-      await supabase.auth.signOut();
-    }
-    setMobileOpen(false);
-    toast.success("Berhasil keluar");
-    router.push("/");
-    router.refresh();
-  }
 
   if (isLanding) {
     return (
@@ -54,70 +38,34 @@ export function SiteHeader({ variant = "default" }: SiteHeaderProps) {
         <div className="h-[4.75rem] sm:h-[5.25rem]" aria-hidden />
         <Navbar>
           <NavBody>
-            <NavbarLogo href="/" name="Isonorm" />
+            <NavbarLogo href="/" name="Squaly" />
             <NavItems items={landingLinks} />
             <div className="relative z-20 flex items-center gap-1.5 sm:gap-2">
-              {loading ? (
-                <div className="h-10 w-28 animate-pulse rounded-full bg-muted" />
-              ) : isAuthenticated ? (
-                <>
-                  <NavbarButton
-                    href="/dashboard"
-                    variant="secondary"
-                    className="hidden sm:inline-flex"
-                  >
-                    Dashboard
-                  </NavbarButton>
-                  <NavbarButton href="/reviews/new" variant="primary">
-                    Review baru
-                  </NavbarButton>
-                </>
-              ) : (
-                <>
-                  <NavbarButton
-                    href="/login"
-                    variant="secondary"
-                    className="hidden sm:inline-flex"
-                  >
-                    Masuk
-                  </NavbarButton>
-                  <NavbarButton href="/signup" variant="primary">
-                    Mulai gratis
-                  </NavbarButton>
-                </>
-              )}
+              <NavbarButton
+                href="/dashboard"
+                variant="secondary"
+                className="hidden sm:inline-flex"
+              >
+                Panel skor
+              </NavbarButton>
+              <NavbarButton href="/reviews/new" variant="primary">
+                Asesmen baru
+              </NavbarButton>
             </div>
           </NavBody>
 
           <MobileNav>
             <MobileNavHeader>
-              <NavbarLogo href="/" name="Isonorm" />
+              <NavbarLogo href="/" name="Squaly" />
               <div className="flex items-center gap-1.5 pr-0.5">
-                {!loading &&
-                  (isAuthenticated ? (
-                    <NavbarButton
-                      href="/reviews/new"
-                      variant="primary"
-                      className="h-9 px-3 text-[13px]"
-                    >
-                      Review
-                    </NavbarButton>
-                  ) : (
-                    <NavbarButton
-                      href="/signup"
-                      variant="primary"
-                      className="h-9 px-3 text-[13px]"
-                    >
-                      Mulai
-                    </NavbarButton>
-                  ))}
-                <LandingMobileNav
-                  open={mobileOpen}
-                  onOpenChange={setMobileOpen}
-                  isAuthenticated={isAuthenticated}
-                  user={user}
-                  onLogout={handleLogout}
-                />
+                <NavbarButton
+                  href="/reviews/new"
+                  variant="primary"
+                  className="h-9 px-3 text-[13px]"
+                >
+                  Asesmen
+                </NavbarButton>
+                <LandingMobileNav open={mobileOpen} onOpenChange={setMobileOpen} />
               </div>
             </MobileNavHeader>
           </MobileNav>
@@ -126,69 +74,55 @@ export function SiteHeader({ variant = "default" }: SiteHeaderProps) {
     );
   }
 
-  // In-app header
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/dashboard" className="flex items-center gap-2.5">
+    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+      <div className="app-shell flex h-14 items-center justify-between gap-3 sm:h-16 sm:gap-4">
+        <Link href="/dashboard" className="flex min-w-0 items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/icon-32.png"
             alt=""
             width={32}
             height={32}
-            className="size-8 rounded-xl shadow-sm"
+            className="size-8 shrink-0 rounded-lg shadow-sm ring-1 ring-brand/15"
           />
-          <span className="font-heading text-[17px] font-bold tracking-[-0.04em]">
-            Isonorm
+          <span className="font-heading text-[17px] font-extrabold tracking-[-0.04em]">
+            Squaly
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 sm:flex">
+        <nav className="hidden items-center gap-1 rounded-lg border border-border/60 bg-muted/45 p-1 sm:flex">
           <Link
             href="/dashboard"
             className={cn(
-              "rounded-full px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground",
-              pathname.startsWith("/dashboard") && "bg-muted text-foreground"
+              "rounded-md px-3.5 py-1.5 text-sm font-semibold text-muted-foreground transition-all hover:text-foreground",
+              pathname.startsWith("/dashboard") &&
+                "bg-card text-foreground shadow-sm ring-1 ring-border/60"
             )}
           >
-            Dashboard
+            Panel skor
           </Link>
           <Link
             href="/reviews/new"
             className={cn(
-              "rounded-full px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground",
-              pathname.startsWith("/reviews") && "bg-muted text-foreground"
+              "rounded-md px-3.5 py-1.5 text-sm font-semibold text-muted-foreground transition-all hover:text-foreground",
+              pathname.startsWith("/reviews") &&
+                "bg-card text-foreground shadow-sm ring-1 ring-border/60"
             )}
           >
-            Review
+            Asesmen
           </Link>
         </nav>
 
         <div className="flex items-center gap-2">
           <Link
             href="/reviews/new"
-            className="hidden h-9 items-center rounded-full bg-brand px-4 text-sm font-semibold text-brand-foreground sm:inline-flex"
+            className="hidden h-9 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-brand-foreground shadow-[0_8px_20px_-8px_var(--glow-brand)] sm:inline-flex"
           >
-            Review baru
+            Asesmen baru
           </Link>
 
-          <AppMobileNav
-            open={mobileOpen}
-            onOpenChange={setMobileOpen}
-            user={user}
-            onLogout={handleLogout}
-          />
-
-          {user && (
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="hidden rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
-            >
-              Keluar
-            </button>
-          )}
+          <AppMobileNav open={mobileOpen} onOpenChange={setMobileOpen} />
         </div>
       </div>
     </header>

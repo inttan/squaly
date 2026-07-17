@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Outfit } from "next/font/google";
+import { DM_Sans, Sora } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-const outfit = Outfit({
+const dmSans = DM_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const bricolage = Bricolage_Grotesque({
+const sora = Sora({
   variable: "--font-heading",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
@@ -16,12 +17,12 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   title: {
-    default: "Isonorm — Review kualitas ISO 9126",
-    template: "%s · Isonorm",
+    default: "Squaly — Lembar mutu digital ISO 9126",
+    template: "%s · Squaly",
   },
   description:
-    "Platform review website dan aplikasi berbasis standar ISO/IEC 9126. Manual atau dibantu AI.",
-  applicationName: "Isonorm",
+    "Nilai kualitas website & aplikasi dengan model ISO/IEC 9126. Asesmen manual atau dibantu AI. Langsung pakai, tanpa akun.",
+  applicationName: "Squaly",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -42,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${outfit.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${sora.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">{children}
         <Toaster richColors position="top-center" />

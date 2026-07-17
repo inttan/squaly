@@ -59,7 +59,7 @@ export function CharacteristicForm({
         return (
           <section
             key={char.id}
-            className="rounded-xl border border-border bg-card p-5 shadow-sm"
+            className="rounded-2xl border border-border/70 bg-card/90 p-5 shadow-sm backdrop-blur-sm"
           >
             <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 flex-1">

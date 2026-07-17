@@ -2,7 +2,7 @@ import type { Review } from "./types";
 import type { CreateReviewInput } from "./types";
 import { emptyScores, overallScore } from "./iso9126";
 
-const STORAGE_KEY = "isonorm-reviews-v1";
+const STORAGE_KEY = "squaly-reviews-v1";
 
 function readAll(): Review[] {
   if (typeof window === "undefined") return [];
@@ -41,7 +41,7 @@ export const localStore = {
     const scores = input.scores ?? emptyScores();
     const review: Review = {
       id: uid(),
-      user_id: "local",
+      user_id: "guest",
       title: input.title,
       target_url: input.target_url ?? null,
       target_type: input.target_type,

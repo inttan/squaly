@@ -2,7 +2,7 @@
 
 /**
  * Aceternity UI — Resizable Navbar
- * Adapted to Closekits-style: fixed full-width floating pill (max-w-5xl).
+ * Fixed full-width floating pill shell (max-w-7xl for desktop room).
  * @see https://ui.aceternity.com/components/resizable-navbar
  */
 import { cn } from "@/lib/utils";
@@ -71,7 +71,7 @@ export const Navbar = ({ children, className }: NavbarProps) => {
       )}
     >
       <div className="pointer-events-none flex justify-center px-3 pt-4 sm:px-4 sm:pt-5">
-        <div className="pointer-events-auto w-full max-w-5xl">
+        <div className="pointer-events-auto w-full max-w-7xl">
           {React.Children.map(children, (child) =>
             React.isValidElement(child)
               ? React.cloneElement(
@@ -96,7 +96,7 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
       }}
       transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
       className={cn(
-        "relative z-[60] mx-auto hidden w-full flex-row items-center justify-between rounded-full border border-border/80 bg-background/90 px-2 py-2 backdrop-blur-md lg:flex sm:px-3",
+        "relative z-[60] mx-auto hidden w-full flex-row items-center justify-between rounded-xl border border-border/70 bg-background/85 px-2 py-2 shadow-[0_8px_30px_oklch(0.3_0.04_170_/_0.08)] backdrop-blur-xl lg:flex sm:px-3",
         className
       )}
     >
@@ -127,7 +127,7 @@ export const NavItems = ({ items, className, onItemClick }: NavItemsProps) => {
           {hovered !== null && hovered === idx && (
             <motion.div
               layoutId="hovered"
-              className="absolute inset-0 h-full w-full rounded-full bg-muted"
+              className="absolute inset-0 h-full w-full rounded-xl bg-muted/80"
             />
           )}
           <span className="relative z-20">{item.name}</span>
@@ -147,7 +147,7 @@ export const MobileNav = ({ children, className, visible }: MobileNavProps) => {
       }}
       transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
       className={cn(
-        "relative z-50 mx-auto flex w-full flex-col items-center justify-between rounded-full border border-border/80 bg-background/90 px-2 py-2 backdrop-blur-md lg:hidden",
+        "relative z-50 mx-auto flex w-full flex-col items-center justify-between rounded-xl border border-border/70 bg-background/85 px-2 py-2 shadow-[0_8px_30px_oklch(0.3_0.04_170_/_0.08)] backdrop-blur-xl lg:hidden",
         className
       )}
     >
@@ -219,7 +219,7 @@ export const MobileNavToggle = ({
 
 export const NavbarLogo = ({
   href = "/",
-  name = "Isonorm",
+  name = "Squaly",
 }: {
   href?: string;
   name?: string;
@@ -237,7 +237,7 @@ export const NavbarLogo = ({
         height={36}
         className="size-9 shrink-0 rounded-xl shadow-sm"
       />
-      <span className="font-heading text-[19px] font-bold tracking-[-0.04em] text-foreground sm:text-[20px]">
+      <span className="font-heading text-[19px] font-extrabold tracking-[-0.04em] text-foreground sm:text-[20px]">
         {name}
       </span>
     </a>
@@ -262,13 +262,13 @@ export const NavbarButton = ({
   | React.ComponentPropsWithoutRef<"button">
 )) => {
   const baseStyles =
-    "inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-[13px] font-semibold transition-colors select-none sm:px-5 sm:text-[14px] disabled:pointer-events-none disabled:opacity-45";
+    "inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 text-[13px] font-semibold tracking-tight transition-all select-none sm:px-5 sm:text-[14px] disabled:pointer-events-none disabled:opacity-45";
 
   const variantStyles = {
     primary:
-      "bg-brand text-brand-foreground shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_1px_2px_rgba(20,20,20,0.08)] hover:opacity-90",
+      "bg-brand text-brand-foreground shadow-[0_1px_0_oklch(1_0_0_/_0.2)_inset,0_8px_20px_-8px_var(--glow-brand)] hover:opacity-90",
     secondary:
-      "bg-transparent text-muted-foreground shadow-none hover:text-foreground",
+      "bg-transparent text-muted-foreground shadow-none hover:bg-muted/60 hover:text-foreground",
     dark: "bg-foreground text-background hover:opacity-90",
     gradient: "bg-brand text-brand-foreground",
   };

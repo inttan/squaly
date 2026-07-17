@@ -26,7 +26,7 @@ export function ScoreRing({
     clamped >= 80
       ? "text-emerald-600"
       : clamped >= 60
-        ? "text-sky-600"
+        ? "text-brand"
         : clamped >= 40
           ? "text-amber-600"
           : "text-rose-600";
