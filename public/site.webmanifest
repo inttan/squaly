@@ -1,11 +1,11 @@
 {
-  "name": "Isonorm",
-  "short_name": "Isonorm",
-  "description": "Scorecard ISO 9126 untuk website & aplikasi",
+  "name": "Squaly",
+  "short_name": "Squaly",
+  "description": "Lembar mutu ISO 9126 untuk website & aplikasi",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFF8F4",
-  "theme_color": "#C45D3A",
+  "background_color": "#F7F5F0",
+  "theme_color": "#1F7A6E",
   "icons": [
     {
       "src": "/brand/icon-192.png",
